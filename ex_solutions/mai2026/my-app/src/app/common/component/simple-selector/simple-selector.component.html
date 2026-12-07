@@ -1,6 +1,6 @@
 <div class="c1">
     <p>{{title()}}</p>
-   <ul>
+   <ul id="selection">
         @for(v of values(); track v){
             <li [class.selected]="v==sel" (click)="onSelect(v)">{{v}}</li>
         }

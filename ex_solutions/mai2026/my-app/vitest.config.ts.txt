@@ -1,0 +1,19 @@
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  server: {
+    proxy: {
+      '/tp/devise-api': {
+        target: 'https://www.d-defrance.fr/',
+        changeOrigin: true,
+        secure: false,
+      },
+    },
+  },
+  test: {
+    // Votre configuration de test habituelle (ex: browser mode)
+    browser: {
+      enabled: true
+    },
+  },
+});

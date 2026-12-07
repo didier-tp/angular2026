@@ -2,12 +2,12 @@ import { Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-simple-selector',
+  selector: 'app-simple-selector_v1',
   imports: [FormsModule],
-  templateUrl: './simple-selector.component.html',
+  templateUrl: './simple-selector_v1.component.html',
   styleUrl: './simple-selector.component.css',
 })
-export class SimpleSelectorComponent {
+export class SimpleSelectorComponentV1 {
     title = input("selector");
 
     values = input<string[]>([]);  //valeurs possibles (à choisir)

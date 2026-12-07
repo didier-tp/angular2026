@@ -1,0 +1,72 @@
+import { TestBed } from '@angular/core/testing';
+
+import { DeviseService } from './devise.service';
+import { firstValueFrom } from 'rxjs';
+
+describe('DeviseService', () => {
+  let service: DeviseService;
+
+ 
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+    });
+    service = TestBed.inject(DeviseService);
+  });
+
+  
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+
+  describe('.getAllDevises$',  () =>  {
+    it('should return some data ', async () => {
+      let data = await firstValueFrom (service.getAllDevises$());
+        console.log("data:"+JSON.stringify(data))
+      });
+
+    });
+
+});
+
+//ng test --include=**/devise.service.without_mock.spec.ts
+
+/*
+
+A mettre au point (sans bug):
+
+- npm install -D @vitest/browser-playwright
+- ajouter l'option dans partie "builder": "@angular/build:unit-test" de angular.json :
+    "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+              "runner": "vitest",
+              "browsers": ["Chromium"]
+             }
+        }
+
+et vitest.config.ts avec ce contenu:
+
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  server: {
+    proxy: {
+      '/tp/devise-api': {
+        target: 'https://www.d-defrance.fr/',
+        changeOrigin: true,
+        secure: false,
+      },
+    },
+  },
+  test: {
+    // Votre configuration de test habituelle (ex: browser mode)
+    browser: {
+      enabled: true
+    },
+  },
+});
+
+*/
+
