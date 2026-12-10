@@ -1,0 +1,12 @@
+<h3>comptes</h3>
+<table>
+<tr>
+    <th>numero </th> <th>label </th> <th>solde</th>
+</tr>
+@for(c of comptes();track c.numero){
+    <tr>
+        <td>{{c.numero}}</td><td>{{c.label}}</td><td>{{c.solde}}</td>
+    </tr>
+}
+</table>
+
