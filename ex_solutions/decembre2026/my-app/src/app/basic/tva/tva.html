@@ -1,6 +1,6 @@
 <div class="bg-green-200">
     <h3>calcul de tva</h3>
-    <label>ht:</label><input [(ngModel)]="ht" (input)="onCalculerTvaEtTtc()" /> <br />
+    <label>ht:</label><input [(ngModel)]="ht" /> <br />
 
     <!-- 
 V1 sans liste déroulante et avec button 
@@ -9,15 +9,15 @@ V1 sans liste déroulante et avec button
 -->
 
     <!-- V2 avec liste déroulante et sans button -->
-    <select [(ngModel)]="tauxPct" (change)="onCalculerTvaEtTtc()">
+    <select [(ngModel)]="tauxPct" >
         @for( taux of tauxPossibles ; track taux ){
         <option [ngValue]="taux">{{taux}} %</option>
         }
     </select><br />
 
    <!-- <label>tva:</label>{{tva | number:'1.0-2'}} <br /> -->
-    <label>tva:</label>{{tva | toFixed:2 }} <br />
-    <label>ttc:</label>{{ttc}} <br />
+    <label>tva:</label>{{tva() | toFixed:2 }} <br />
+    <label>ttc:</label>{{ttc()}} <br />
 
 <hr/>
 

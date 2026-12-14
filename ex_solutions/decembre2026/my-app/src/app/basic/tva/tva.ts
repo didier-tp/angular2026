@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ToFixedPipe } from '../../common/pipe/to-fixed-pipe';
 
@@ -10,18 +10,13 @@ import { ToFixedPipe } from '../../common/pipe/to-fixed-pipe';
   templateUrl: './tva.html',
 })
 export class Tva {
-  ht=0;
-  tauxPct=20;//en %
+  ht=signal(0);
+  tauxPct=signal(20);//en %
   tauxPossibles = [5,10,20];
-  tva=0;
-  ttc=0;
+  tva=computed(()=>this.ht() * this.tauxPct()/100);
+  ttc=computed(()=> Number(this.ht())+ Number(this.tva()));
 
-  onCalculerTvaEtTtc(){
-    this.tva = this.ht * this.tauxPct / 100;
-    this.ttc = Number(this.tva) + Number(this.ht);
-  }
-
-
+ 
  //partie facultative complémentaire:
 
   mapTauxCategorieProd= new Map<number,string[]>();

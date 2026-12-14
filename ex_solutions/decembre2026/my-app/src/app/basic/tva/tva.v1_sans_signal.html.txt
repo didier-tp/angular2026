@@ -1,0 +1,40 @@
+<div class="bg-green-200">
+    <h3>calcul de tva</h3>
+    <label>ht:</label><input [(ngModel)]="ht" (input)="onCalculerTvaEtTtc()" /> <br />
+
+    <!-- 
+V1 sans liste déroulante et avec button 
+<label>tauxPct:</label><input [(ngModel)]="tauxPct" /> <br/>
+<button (click)="onCalculerTvaEtTtc()">calculer tva et ttc</button><br/>
+-->
+
+    <!-- V2 avec liste déroulante et sans button -->
+    <select [(ngModel)]="tauxPct" (change)="onCalculerTvaEtTtc()">
+        @for( taux of tauxPossibles ; track taux ){
+        <option [ngValue]="taux">{{taux}} %</option>
+        }
+    </select><br />
+
+   <!-- <label>tva:</label>{{tva | number:'1.0-2'}} <br /> -->
+    <label>tva:</label>{{tva | toFixed:2 }} <br />
+    <label>ttc:</label>{{ttc}} <br />
+
+<hr/>
+
+<div class="myFlexRow">
+   <div class="myFlexCell">
+      <h6>principaux taux de tva:</h6>
+      <ul>
+         @for(t of tauxPossibles; track t){
+           <li (click)="onSelectTaux(t)"
+             [class.enEvidence]="t === tauxSel">{{t}}%</li>
+         }
+      </ul>
+   </div>
+   <div class="myFlexCell">
+    <h6>principales catégories pour le taux sélectionné:</h6>
+    <p class="enEvidence">{{listeCategoriePourTauxSel}}</p>
+   </div>
+</div>
+
+</div>
