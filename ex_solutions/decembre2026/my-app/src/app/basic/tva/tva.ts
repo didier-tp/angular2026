@@ -20,7 +20,7 @@ export class Tva {
  //partie facultative complémentaire:
 
   mapTauxCategorieProd= new Map<number,string[]>();
-  tauxSel : number | undefined = undefined; //taux sélectionné
+  tauxSel = signal<number | undefined> (undefined); //taux sélectionné
   listeCategoriePourTauxSel : string[] = [];
 
   constructor(){
@@ -30,7 +30,7 @@ export class Tva {
   }
 
   onSelectTaux(t:number){
-    this.tauxSel=t;
+    this.tauxSel.set(t);
     this.listeCategoriePourTauxSel=this.mapTauxCategorieProd.get(t)??[];
   }
 

@@ -27,7 +27,7 @@ V1 sans liste déroulante et avec button
       <ul>
          @for(t of tauxPossibles; track t){
            <li (click)="onSelectTaux(t)"
-             [class.enEvidence]="t === tauxSel">{{t}}%</li>
+             [class.enEvidence]="t === tauxSel()">{{t}}%</li>
          }
       </ul>
    </div>
