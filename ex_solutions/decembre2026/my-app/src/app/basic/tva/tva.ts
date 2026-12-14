@@ -1,8 +1,10 @@
+import { DecimalPipe } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ToFixedPipe } from '../../common/pipe/to-fixed-pipe';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule,DecimalPipe,ToFixedPipe],
   selector: 'app-tva',
   styleUrl: './tva.css',
   templateUrl: './tva.html',

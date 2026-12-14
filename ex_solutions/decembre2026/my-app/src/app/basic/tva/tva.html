@@ -15,7 +15,8 @@ V1 sans liste déroulante et avec button
         }
     </select><br />
 
-    <label>tva:</label>{{tva}} <br />
+   <!-- <label>tva:</label>{{tva | number:'1.0-2'}} <br /> -->
+    <label>tva:</label>{{tva | toFixed:2 }} <br />
     <label>ttc:</label>{{ttc}} <br />
 
 <hr/>
