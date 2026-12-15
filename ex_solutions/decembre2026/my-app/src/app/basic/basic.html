@@ -1,6 +1,12 @@
 <p>basic works!</p>
-<app-calculatrice></app-calculatrice>
-<app-tva></app-tva>
+<mat-tab-group>
+    <mat-tab label="calculatrice">
+       <app-calculatrice></app-calculatrice>
+    </mat-tab>
+    <mat-tab label="calcul tva">
+        <app-tva></app-tva>
+    </mat-tab> 
+</mat-tab-group>
 
 <app-simple-selector
 title="choix couleur"
