@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { DeviseService } from '../common/service/devise.service';
 import { Devise } from '../common/data/devise';
 import { FormsModule } from '@angular/forms';
@@ -19,6 +19,8 @@ export class Conversion {
 
   _deviseService = inject(DeviseService);
 
+  private changeDetectorRef = inject(ChangeDetectorRef);
+
   onConvertir() {
     console.log("debut de onConvertir")
     this._deviseService.convertir$(this.montant,
@@ -27,7 +29,8 @@ export class Conversion {
       .subscribe({
         next: (res: number) => {
           this.montantConverti = res;
-          console.log("resultat obtenu en différé")
+          console.log("resultat obtenu en différé");
+          this.changeDetectorRef.markForCheck();
         },
         error: (err) => { console.log("error:" + err) }
       });
@@ -42,6 +45,7 @@ export class Conversion {
       this.codeDeviseSource = tabDevises[0].code; //valeur par défaut
       this.codeDeviseCible = tabDevises[0].code; //valeur par défaut
     }
+    this.changeDetectorRef.markForCheck();
   }
 
   ngOnInit() {
