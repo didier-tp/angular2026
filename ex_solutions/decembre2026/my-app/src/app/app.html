@@ -1,7 +1,12 @@
-<app-header></app-header>
+<!-- <app-header></app-header> --> <!-- avec titre par défaut -->
+<!-- <app-header titre="titre_que_j_aime"></app-header> -->
+
+<!-- ici title() car title est un signal dans App.ts-->
+<app-header [titre]="title()"></app-header> 
 
 
-<h3>{{ title() }}</h3>
+<!-- <h3>{{ title() }}</h3> -->
+
 <!-- <app-basic></app-basic> -->
 
  <router-outlet></router-outlet> <!-- sera automatiquement remplacé 
