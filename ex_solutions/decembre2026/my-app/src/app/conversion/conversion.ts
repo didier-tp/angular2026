@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, signal } from '@angular/core';
 import { DeviseService } from '../common/service/devise.service';
 import { Devise } from '../common/data/devise';
 import { FormsModule } from '@angular/forms';
@@ -11,26 +11,23 @@ import { FormsModule } from '@angular/forms';
 })
 export class Conversion {
 
-  montant: number = 0;
-  codeDeviseSource: string = "?";
-  codeDeviseCible: string = "?";
-  montantConverti: number = 0;
-  listeDevises: Devise[] = []; //à choisir dans liste déroulante.
+  montant = signal(0);
+  codeDeviseSource=signal("?");
+  codeDeviseCible=signal("?");
+  montantConverti=signal(0);
+  listeDevises= signal< Devise[]>([]); //à choisir dans liste déroulante.
 
   _deviseService = inject(DeviseService);
 
-  private changeDetectorRef = inject(ChangeDetectorRef);
-
   onConvertir() {
     console.log("debut de onConvertir")
-    this._deviseService.convertir$(this.montant,
-      this.codeDeviseSource,
-      this.codeDeviseCible)
+    this._deviseService.convertir$(this.montant(),
+      this.codeDeviseSource(),
+      this.codeDeviseCible())
       .subscribe({
         next: (res: number) => {
-          this.montantConverti = res;
+          this.montantConverti.set(res);
           console.log("resultat obtenu en différé");
-          this.changeDetectorRef.markForCheck();
         },
         error: (err) => { console.log("error:" + err) }
       });
@@ -40,12 +37,11 @@ export class Conversion {
   }
 
   initListeDevises(tabDevises: Devise[]) {
-    this.listeDevises = tabDevises;
+    this.listeDevises.set(tabDevises);
     if (tabDevises && tabDevises.length > 0) {
-      this.codeDeviseSource = tabDevises[0].code; //valeur par défaut
-      this.codeDeviseCible = tabDevises[0].code; //valeur par défaut
+      this.codeDeviseSource.set(tabDevises[0].code); //valeur par défaut
+      this.codeDeviseCible.set(tabDevises[0].code); //valeur par défaut
     }
-    this.changeDetectorRef.markForCheck();
   }
 
   ngOnInit() {
