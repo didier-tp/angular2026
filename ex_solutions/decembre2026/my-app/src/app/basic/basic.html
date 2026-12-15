@@ -5,5 +5,5 @@
 <app-simple-selector
 title="choix couleur"
 [values]="[ 'red' ,'green','blue' ]"
-(choix)="onChoixCouleur($event)"></app-simple-selector> <br/>
+[(choix)]="couleurChoisie"></app-simple-selector> <br/>
 couleurChoisie = {{(couleurChoisie())}}

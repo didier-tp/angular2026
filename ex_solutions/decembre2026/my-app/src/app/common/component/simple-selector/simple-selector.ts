@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, model, output } from '@angular/core';
 
 @Component({
   imports: [],
@@ -9,12 +9,10 @@ import { Component, input, output } from '@angular/core';
 export class SimpleSelector {
   title = input("choix ???");
   values = input<string[]>([]);
-  choix = output<string>();
-  choixInterne : string | undefined = undefined;
+  choix = model<string>("?");
+  
 
   onChoixInterne(valeurChoisie : string){
-    this.choixInterne=valeurChoisie;
-    this.choix.emit(valeurChoisie); //on remonte la valeur choisie
-    //en tant que valeur de l'évenement personnalisé
+    this.choix.set(valeurChoisie);
   }
 }

@@ -1,0 +1,8 @@
+<div class="bg-red-100">
+    <h3>{{title()}}</h3>
+    <ul>
+        @for(v of values(); track v){
+        <li [class.selected]="v==choixInterne" (click)="onChoixInterne(v)">{{v}}</li>
+        }
+    </ul>
+</div>

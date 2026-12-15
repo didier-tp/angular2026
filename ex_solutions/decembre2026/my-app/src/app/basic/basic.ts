@@ -10,8 +10,5 @@ import { SimpleSelector } from '../common/component/simple-selector/simple-selec
   templateUrl: './basic.html',
 })
 export class Basic {
-  couleurChoisie=signal("?");
-  onChoixCouleur(couleur:string){
-    this.couleurChoisie.set(couleur);
-  }
+  couleurChoisie=signal("red");
 }

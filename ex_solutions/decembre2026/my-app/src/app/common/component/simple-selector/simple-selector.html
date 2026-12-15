@@ -2,7 +2,7 @@
     <h3>{{title()}}</h3>
     <ul>
         @for(v of values(); track v){
-        <li [class.selected]="v==choixInterne" (click)="onChoixInterne(v)">{{v}}</li>
+        <li [class.selected]="v==choix()" (click)="onChoixInterne(v)">{{v}}</li>
         }
     </ul>
 </div>
