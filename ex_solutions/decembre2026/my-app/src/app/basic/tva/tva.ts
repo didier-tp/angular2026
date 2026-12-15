@@ -1,5 +1,5 @@
 import { DecimalPipe } from '@angular/common';
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, effect, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ToFixedPipe } from '../../common/pipe/to-fixed-pipe';
 
@@ -16,6 +16,10 @@ export class Tva {
   tva=computed(()=>this.ht() * this.tauxPct()/100);
   ttc=computed(()=> Number(this.ht())+ Number(this.tva()));
 
+  logEffect = effect(()=>{
+    let message="ht="+this.ht();
+     console.log(message); }
+    );
  
  //partie facultative complémentaire:
 

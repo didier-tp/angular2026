@@ -2,7 +2,10 @@
 
 
 <h3>{{ title() }}</h3>
-<app-basic></app-basic>
+<!-- <app-basic></app-basic> -->
+
+ <router-outlet></router-outlet> <!-- sera automatiquement remplacé 
+ par composant lié à la route courante (Welcome ou Basic ou ...)-->
 
 <app-footer></app-footer>
 <!-- <router-outlet></router-outlet> -->
