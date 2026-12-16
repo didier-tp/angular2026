@@ -35,6 +35,11 @@ export class LoginComponent {
       {
         next: (loginReponse:LoginResponse)=>{
           this.message.set(loginReponse.message); // à afficher via {{message()}}
+          if(loginReponse.status){
+            sessionStorage.setItem("access_token",loginReponse.token??"");
+          }else{
+            sessionStorage.setItem("access_token","");
+          }
         },
         error: (err)=>{console.log(err);}
       }
