@@ -19,6 +19,7 @@ export class LoginComponent {
    });
 
    usernameError=computed(()=> this.loginForm.username().errors().map(e=>e.message).join(" "));
+   //à afficher coté .html via <span class="text-red-600">{{usernameError()}}</span><br/>
    passwordError=computed(()=> this.loginForm.password().errors().map(e=>e.message).join(" "));
 
   public message /* :string */ ="";
