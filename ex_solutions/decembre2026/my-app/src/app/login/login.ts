@@ -28,6 +28,7 @@ export class LoginComponent {
 
   loginService = inject(LoginService);
 
+  //Rappel : (admin1,pwd1)--> sucessful login
   public onLogin(){
      //this.message = "donnees saisies = " + JSON.stringify(this.loginModel());
      this.loginService.postLogin$(this.loginModel()).subscribe(
