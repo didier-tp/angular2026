@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { Login, LoginData } from '../common/data/login';
 import { form, FormField, minLength, pattern, required } from '@angular/forms/signals';
 
@@ -17,6 +17,9 @@ export class LoginComponent {
       minLength(schemaPath.password, 3 , {message: 'password length must be at least 3'});
       pattern(schemaPath.username, /^[A-Z,a-z].*/ , {message: 'username must start by alphabetic char'});
    });
+
+   usernameError=computed(()=> this.loginForm.username().errors().map(e=>e.message).join(" "));
+   passwordError=computed(()=> this.loginForm.password().errors().map(e=>e.message).join(" "));
 
   public message /* :string */ ="";
 

@@ -1,9 +1,9 @@
 <h3>login</h3>
 <form>
 <label class="basic-align">username:</label>
-<input [formField]="loginForm.username" /> <br/>
+<input [formField]="loginForm.username" /> <span class="text-red-600">{{usernameError()}}</span><br/>
 <label class="basic-align">password:</label>
-<input [formField]="loginForm.password" /><br/>
+<input [formField]="loginForm.password" /> <span class="text-red-600">{{passwordError()}}</span><br/>
 <label class="basic-align">roles:</label>
 <input [formField]="loginForm.roles" /><br/>
 <input type="button" value="login"
