@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { Login, LoginData } from '../common/data/login';
-import { form, FormField } from '@angular/forms/signals';
+import { form, FormField, minLength, pattern, required } from '@angular/forms/signals';
 
 @Component({
   imports: [FormField],
@@ -11,7 +11,12 @@ import { form, FormField } from '@angular/forms/signals';
 export class LoginComponent {
   loginModel = signal<LoginData>(new Login());
 
-  loginForm = form(this.loginModel);
+  loginForm = form(this.loginModel , (schemaPath) => {
+      required(schemaPath.username, {message: 'username is required'});
+      required(schemaPath.password, {message: 'password is required'});
+      minLength(schemaPath.password, 3 , {message: 'password length must be at least 3'});
+      pattern(schemaPath.username, /^[A-Z,a-z].*/ , {message: 'username must start by alphabetic char'});
+   });
 
   public message /* :string */ ="";
 

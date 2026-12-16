@@ -6,7 +6,8 @@
 <input [formField]="loginForm.password" /><br/>
 <label class="basic-align">roles:</label>
 <input [formField]="loginForm.roles" /><br/>
-<input type="button" value="login" (click)="onLogin()" />
+<input type="button" value="login"
+   [disabled]="loginForm().invalid()" (click)="onLogin()" />
 </form>
 <hr/>
 message: <span>{{message}}</span>
