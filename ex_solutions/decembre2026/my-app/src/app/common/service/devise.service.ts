@@ -16,7 +16,10 @@ export interface ConvertRes {
 export class DeviseService {
 
 
-    private _apiBaseUrl = "https://www.d-defrance.fr/tp/devise-api/v1";
+    //private _apiBaseUrl = "https://www.d-defrance.fr/tp/devise-api/v1";
+    private _apiBaseUrl = "tp/devise-api/v1"; //avec reverse proxy
+    // (ng serve --proxy-config proxy.conf.json)
+     // or other config in production mode
 
     private _http = inject(HttpClient);
     //constructor(private _http: HttpClient) { }  //ok avec @Injectable
