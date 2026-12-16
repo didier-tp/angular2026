@@ -1,5 +1,5 @@
 <p class="piedPage" >footer - couleurFondPreferee:
-  <select [(ngModel)]="preferencesService.couleurFondPrefereeViaGetSet" >
+  <select [(ngModel)]="preferencesService.couleurFondPreferee" >
     @for(c of listeCouleurs; track c){
         <option [ngValue]="c">{{c}}</option>
     }
