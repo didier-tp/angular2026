@@ -1,6 +1,7 @@
-import { Component, computed, signal } from '@angular/core';
-import { Login, LoginData } from '../common/data/login';
+import { Component, computed, inject, signal } from '@angular/core';
+import { Login, LoginData, LoginResponse } from '../common/data/login';
 import { form, FormField, minLength, pattern, required } from '@angular/forms/signals';
+import { LoginService } from '../common/service/login.service';
 
 @Component({
   imports: [FormField],
@@ -9,8 +10,9 @@ import { form, FormField, minLength, pattern, required } from '@angular/forms/si
   templateUrl: './login.html',
 })
 export class LoginComponent {
-  loginModel = signal<LoginData>(new Login());
-
+  loginModel = signal<LoginData>(new Login("admin1","pwd1","super_user"));
+  //(admin1,pwd1)--> sucessful login
+  //(admin1,abcd)--> login failed
   loginForm = form(this.loginModel , (schemaPath) => {
       required(schemaPath.username, {message: 'username is required'});
       required(schemaPath.password, {message: 'password is required'});
@@ -22,10 +24,20 @@ export class LoginComponent {
    //à afficher coté .html via <span class="text-red-600">{{usernameError()}}</span><br/>
    passwordError=computed(()=> this.loginForm.password().errors().map(e=>e.message).join(" "));
 
-  public message /* :string */ ="";
+  public message =signal("");
+
+  loginService = inject(LoginService);
 
   public onLogin(){
-     this.message = "donnees saisies = " + JSON.stringify(this.loginModel());
+     //this.message = "donnees saisies = " + JSON.stringify(this.loginModel());
+     this.loginService.postLogin$(this.loginModel()).subscribe(
+      {
+        next: (loginReponse:LoginResponse)=>{
+          this.message.set(loginReponse.message); // à afficher via {{message()}}
+        },
+        error: (err)=>{console.log(err);}
+      }
+     );
   }
 
 }

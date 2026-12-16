@@ -10,3 +10,11 @@ export class Login implements LoginData {
     public password : string ="",
     public roles : string ="" ){}
 }
+
+export interface LoginResponse {
+    username: string;
+    status: boolean;
+    message:string;
+    token:string|null;
+    scope?:string;
+}
