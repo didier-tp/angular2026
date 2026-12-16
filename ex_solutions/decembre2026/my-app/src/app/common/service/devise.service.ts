@@ -19,17 +19,29 @@ export class DeviseService {
     //private _apiBaseUrl = "https://www.d-defrance.fr/tp/devise-api/v1";
     private _apiBaseUrl = "tp/devise-api/v1"; //avec reverse proxy
     // (ng serve --proxy-config proxy.conf.json)
-     // or other config in production mode
+    // or other config in production mode
 
     private _http = inject(HttpClient);
     //constructor(private _http: HttpClient) { }  //ok avec @Injectable
+
+
+    public getDeviseByCode$(code: string): Observable<Devise> {
+        let url = `${this._apiBaseUrl}/public/devises/${code}`;
+        console.log("url = " + url);
+        return this._http.get<Devise>(url);
+    }
+
+    putDevise$(d: Devise): Observable<Devise> { //const url = `${this.publicOrPrivateBaseUrl}/devises/${d.code}?v=true`;
+        const url = `${this._apiBaseUrl}/private/devises/${d.code}?v=true`;
+        return this._http.put<Devise>(url, d /*input envoyé au serveur*/);
+    }
 
     public getAllDevises$(): Observable<Devise[]> {
         let url = this._apiBaseUrl + "/public/devises";
         console.log("url = " + url);
         return this._http.get<Devise[]>(url);
     }
-    
+
     public convertir$(montant: number,
         codeDeviseSrc: string,
         codeDeviseTarget: string
